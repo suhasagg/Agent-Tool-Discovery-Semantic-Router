@@ -1652,3 +1652,83 @@ Evaluation     -> improves future ranking
 ```
 
 **Semantic relevance chooses among permitted capabilities. It never creates permission.**
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft enterprise capability semantic routing.** Reuse existing semantic requirement contract, deterministic hashing embeddings, registry, schema and policy hard gates, cost/latency/trust ranking.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Intent to capability contract
+
+![Agent-Tool-Discovery-Semantic-Router: Intent to capability contract](docs/graphics/microsoft-azure/01-intent-to-capability-contract.svg)
+
+**Concept and step-by-step workflow:** Compile requirement into typed schema, tags and budgets. Resolve candidate capabilities independent of vendor name before applying compatibility and authorization.
+
+**Diagram reading guide:** Natural language goal → Typed input/output shape; Typed input/output shape → Trust and cost bounds; Trust and cost bounds → Candidate registry; Candidate registry → Eligible routes. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Keep current requirement contract and register approved Foundry, Graph and MCP capabilities as separate provider entries.
+
+**Expected outputs, failure handling and validation:** Unknown required field or unsupported effect yields no route; no model-generated endpoint.
+
+### 02. Schema compatibility gate
+
+![Agent-Tool-Discovery-Semantic-Router: Schema compatibility gate](docs/graphics/microsoft-azure/02-schema-compatibility-gate.svg)
+
+**Concept and step-by-step workflow:** Check input required fields, types, enums and output schema before ranking; semantic match is insufficient for executable compatibility.
+
+**Diagram reading guide:** Candidate tool → Required fields; Required fields → Type and enum checks; Type and enum checks → Output contract; Output contract → Compatible candidate. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse current deterministic schema gate; add versioned Microsoft provider descriptors and test optional/required changes.
+
+**Expected outputs, failure handling and validation:** Reject shape mismatch and unknown protocol; no coercion that expands authority.
+
+### 03. Embedding provider migration
+
+![Agent-Tool-Discovery-Semantic-Router: Embedding provider migration](docs/graphics/microsoft-azure/03-embedding-provider-migration.svg)
+
+**Concept and step-by-step workflow:** Compare baseline against approved embedding model using same labeled intents, build new versioned index and measure candidate recall before promotion.
+
+**Diagram reading guide:** Capability corpus → Offline hash baseline; Capability corpus → Approved embedding model; Approved embedding model → Versioned vector index; Offline hash baseline → Recall comparison; Versioned vector index → Recall comparison. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Replace hashing only through embedding interface; optionally use Azure-hosted embedding deployment and Azure AI Search vector index with scope filters.
+
+**Expected outputs, failure handling and validation:** Test mixed embedding versions and rollback; no claimed ranking improvement until measured.
+
+### 04. Entra-scoped routing decision
+
+![Agent-Tool-Discovery-Semantic-Router: Entra-scoped routing decision](docs/graphics/microsoft-azure/04-entra-scoped-routing-decision.svg)
+
+**Concept and step-by-step workflow:** Resolve caller and workload scope, enforce resource authorization as hard eligibility, then rank permitted routes by operational constraints.
+
+**Diagram reading guide:** Caller principal → Resource permission; Workload identity → Resource permission; Resource permission → Policy filter; Policy filter → Eligible rank. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Map Entra claims and effective permission to existing IAM policy contract; validate token issuer and audience outside model.
+
+**Expected outputs, failure handling and validation:** Unauthorized candidate is excluded, not merely penalized; test wrong tenant and revocation.
+
+### 05. Cost-aware compatible fallback
+
+![Agent-Tool-Discovery-Semantic-Router: Cost-aware compatible fallback](docs/graphics/microsoft-azure/05-cost-aware-compatible-fallback.svg)
+
+**Concept and step-by-step workflow:** Use bounded deadline and only choose alternate route if effect, schema, authorization and evidence semantics are compatible. Ambiguous writes stop for reconciliation.
+
+**Diagram reading guide:** Eligible primary → Execution deadline; Execution deadline → Read failure; Read failure → Compatible alternate; Compatible alternate → Final typed result. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing fallback/telemetry; add Microsoft service status and explicit provider effect metadata.
+
+**Expected outputs, failure handling and validation:** Test missing fallback and changed output schema; no duplicate or unauthorized write.
+
+### 06. Router contract evaluation
+
+![Agent-Tool-Discovery-Semantic-Router: Router contract evaluation](docs/graphics/microsoft-azure/06-router-contract-evaluation.svg)
+
+**Concept and step-by-step workflow:** Test labeled tool intents, near-match incompatible schemas and denied tools; compare routing decision against expected capability and budget.
+
+**Diagram reading guide:** Golden capability requests → Semantic recall; Golden capability requests → Schema rejection; Golden capability requests → Authorization refusal; Semantic recall → Route report; Schema rejection → Route report; Authorization refusal → Route report. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing tests with mock Graph, Work IQ and Toolbox descriptors; retain offline deterministic fixtures.
+
+**Expected outputs, failure handling and validation:** No measured service latency or actual Microsoft integration claimed.
+
+References: [Foundry Toolbox](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog) · [Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
